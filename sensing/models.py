@@ -1,4 +1,5 @@
 import math
+
 from django.conf import settings
 from django.db import models
 
@@ -31,7 +32,7 @@ class Report(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
-        ordering = ["-created_at"]
+        ordering = ("-created_at",)
 
     @staticmethod
     def make_cell_id(lat, lng):
@@ -54,7 +55,7 @@ class BaselineSample(models.Model):
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
 
     class Meta:
-        ordering = ["-created_at"]
+        ordering = ("-created_at",)
 
     def __str__(self):
         return f"{self.cell_id}: {self.rms:.2f} m/s²"
